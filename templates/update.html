@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Update Submission</h2>
+<form method="POST">
+    <p>Name:<br><input type="text" name="name" value="{{ user.name }}" required></p>
+    <p>Email:<br><input type="email" name="email" value="{{ user.email }}" required></p>
+    <p>Favorite Season:<br>
+        <select name="favorite_season">
+            <option {% if user.favorite_season == 'Spring' %}selected{% endif %}>Spring</option>
+            <option {% if user.favorite_season == 'Summer' %}selected{% endif %}>Summer</option>
+            <option {% if user.favorite_season == 'Autumn' %}selected{% endif %}>Autumn</option>
+            <option {% if user.favorite_season == 'Winter' %}selected{% endif %}>Winter</option>
+        </select>
+    </p>
+    <p>Why is it your favorite season?<br>
+        <textarea name="comment" rows="3" cols="40" required>{{ user.comment }}</textarea>
+    </p>
+    <p><button type="submit">Update</button></p>
+</form>
+<a href="{{ url_for('index') }}">Back to Home</a>
+{% endblock %}

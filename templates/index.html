@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Current Season: {{ season }} {{ emoji }}</h2>
+
+<h3>Add Your Favorite Season</h3>
+<form method="POST">
+    <p>Name:<br><input type="text" name="name" required></p>
+    <p>Email:<br><input type="email" name="email" required></p>
+    <p>Favorite Season:<br>
+        <select name="favorite_season">
+            <option>Spring</option>
+            <option>Summer</option>
+            <option>Autumn</option>
+            <option>Winter</option>
+        </select>
+    </p>
+    <p>Why is it your favorite season?<br>
+        <textarea name="comment" rows="3" cols="40" required></textarea>
+    </p>
+    <p><button type="submit">Submit</button></p>
+</form>
+
+<h3>All Submissions</h3>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Favorite Season</th>
+        <th>Comment</th>
+        <th>Actions</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.favorite_season }}</td>
+        <td>{{ user.comment }}</td>
+        <td>
+            <a href="{{ url_for('update', id=user.id) }}">Edit</a>
+            <form method="POST" action="{{ url_for('delete', id=user.id) }}" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+
+
+
+<!---->
